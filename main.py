@@ -23,4 +23,4 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
-    print("Le nom du détective est",nom_saisi)
+    print("Le nom du détective est",nom_saisi,".")
