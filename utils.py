@@ -16,13 +16,11 @@ def charger_fichier(nom):
 #     print(charger_fichier("enigmes"))
 
 def ecrire_json(donnees, nom):
-     with open(chemin(nom),"a") as f:
-         for val in donnees:
-             f.write(val+"\n")
+    with open(chemin(nom), "w", encoding="utf-8") as f:
+        json.dump(donnees, f, ensure_ascii=False, indent=4)
 
 # if __name__ == "__main__":
-#     ecrire_json(["visiteurs", "troubadours"],"enigmes")
-#     ecrire_json(["visiteurs", "troubadours"],"visiteurs")
+#     ecrire_json([{"code": "E01", "nom": "Indiana Jones", "role": "chef de la sécurité"},{"code": "E02", "nom": "Tintin", "role": "garde de nuit"},{"code": "E03", "nom": "Lara Croft", "role": "conservatrice"},{"code": "E04", "nom": "Sherlock Holmes", "role": "responsable des réserves"},{"code": "E05", "nom": "Phileas Fogg", "role": "régisseur des salles"}],"test")
 
 def noter_au_journal(message):
     with open("data/journal_enquete.txt", "a",encoding='utf-8') as f:
