@@ -1,0 +1,56 @@
+import json
+
+def chemin(nom):
+    return "data/"+nom+".json"
+
+if __name__ == "__main__":
+    print(chemin("visiteurs"))
+    print(chemin("enigmes"))
+
+def charger_fichier(nom):
+    with open(chemin(nom),"r",encoding='utf-8') as f:
+        return json.load(f)
+
+if __name__ == "__main__":
+    print(charger_fichier("visiteurs"))
+    print(charger_fichier("enigmes"))
+
+def ecrire_json(donnees, nom):
+     with open(chemin(nom),"a") as f:
+         for val in donnees:
+             f.write(val+"\n")
+
+# if __name__ == "__main__":
+#     ecrire_json(["visiteurs", "troubadours"],"enigmes")
+#     ecrire_json(["visiteurs", "troubadours"],"visiteurs")
+
+def noter_au_journal(message):
+    with open("data/journal_enquete.txt", "a",encoding='utf-8') as f:
+        f.write(message+"\n")
+
+# if __name__ == "__main__":
+#     noter_au_journal("visiteurs")
+#     noter_au_journal("enigmes")
+
+def remplacer_rapport(contenu):
+    with open("data/rapport_final.txt", "w",encoding='utf-8') as f:
+        f.write(contenu)
+
+if __name__ == "__main__":
+    remplacer_rapport("visiteurs")
+    remplacer_rapport("enigmes")
+
+def trier(scores):
+    tab=[]
+    for cle in scores:
+        if tab==[]:
+            tab=[(cle,scores[cle])]
+        else:
+            i=0
+            while i<len(tab) and tab[i][1]>scores[cle]:
+                i+=1
+            tab=tab[:i]+[(cle,scores[cle])]+tab[i:]
+    return tab
+
+if __name__ == "__main__":
+    print(trier({"alan":15,"elou":18,"oscar":9,"johan":16}))
