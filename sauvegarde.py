@@ -1,7 +1,25 @@
 import utils
+import os
+
 def verifier():
-    utils.charger_fichier("sauvegarde")
-    if "detective" != "nulle" and "contexte"!="nulle" and "verite"!="nulle":
+    tab=utils.charger_fichier("sauvegarde")
+    chemin ="data/sauvegarde.json"
+    compt=0
+    compt1=0
+    if os.path.exists(chemin):
+        compt=1
+    else:
+        compt=0
+    if compt==1 and tab!="":
+        for cle in ("detective","contexte","verite"):
+            if tab[cle]!= "null" or tab[cle] != "":
+                compt1+=1
+            else:
+                compt1+=0
+    else:
+        return False
+
+    if compt1==3:
         return True
     else:
         return False
@@ -10,3 +28,18 @@ def verifier():
     print(verifier())
 
 def charger():
+    tab=utils.charger_fichier("sauvegarde")
+    tuple = ()
+    for cle in ("detective","contexte","verite"):
+        tuple +=(tab[cle],)
+    return tuple
+
+#if __name__ == "__main__":
+    print(charger())
+    tab = utils.charger_fichier("sauvegarde")
+    print(tab["sauvegarde_le"])
+
+def sauvegarder(detective, contexte, verite):
+    sauvegarde=utils.charger_fichier("sauvegarde")
+
+
