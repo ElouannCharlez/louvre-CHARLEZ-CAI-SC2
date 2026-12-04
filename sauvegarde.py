@@ -1,6 +1,7 @@
 import utils
 import os
 
+
 def verifier():
     tab=utils.charger_fichier("sauvegarde")
     chemin ="data/sauvegarde.json"
@@ -24,7 +25,7 @@ def verifier():
     else:
         return False
 
-if __name__ == "__main__":
+#if __name__ == "__main__":
     print(verifier())
 
 def charger():
@@ -39,7 +40,18 @@ def charger():
     tab = utils.charger_fichier("sauvegarde")
     print(tab["sauvegarde_le"])
 
+import time
+import json
+
 def sauvegarder(detective, contexte, verite):
     sauvegarde=utils.charger_fichier("sauvegarde")
+    sauvegarde["detective"]=detective
+    sauvegarde["contexte"]=contexte
+    sauvegarde["verite"]=verite
+    date_heure = time.strftime(("%d/%m/%Y %H:%M:%S"))
+
+    json.dump(sauvegarde,sauvegarde)
+
+
 
 
