@@ -11,10 +11,11 @@ def verifier():
         compt=0
     if compt==1 and tab!="":
         for cle in ("detective","contexte","verite"):
-            if tab[cle]!= "null" or tab[cle] != "":
+            if tab[cle]!= None or tab[cle] != "":
                 compt1+=1
             else:
                 compt1+=0
+            print(compt1)
     else:
         return False
 
