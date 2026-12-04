@@ -48,9 +48,17 @@ def sauvegarder(detective, contexte, verite):
     sauvegarde["detective"]=detective
     sauvegarde["contexte"]=contexte
     sauvegarde["verite"]=verite
-    date_heure = time.strftime(("%d/%m/%Y %H:%M:%S"))
-
+    sauvegarde["sauvegarde_le"]=time.strftime(("%d/%m/%Y %H:%M:%S"))
     json.dump(sauvegarde,sauvegarde)
+
+def effacer():
+    sauvegarde=utils.charger_fichier("sauvegarde")
+    for cle in sauvegarde.keys():
+        sauvegarde[cle]="null"
+    return sauvegarde
+
+#if __name__ == "__main__":
+    print(effacer())
 
 
 
