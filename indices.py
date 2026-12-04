@@ -16,10 +16,16 @@ def _cibles(role,verite):
     l1=[]
     l2=[]
     if role=="contournement_alarme" or role=="temoignage_contradictoire ":
+
     elif role=="empreinte_gants" or role=="chronologie_trou":
+
     elif role=="extrait_camera":
+
     elif role=="mise_en_scene":
+
     elif role=="alibi_solide":
+
     elif role=="faux_vol":
+
     else:
 
