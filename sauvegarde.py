@@ -4,7 +4,6 @@ import os
 def verifier():
     tab=utils.charger_fichier("sauvegarde")
     chemin ="data/sauvegarde.json"
-    compt=0
     compt1=0
     if os.path.exists(chemin):
         compt=1
@@ -24,7 +23,7 @@ def verifier():
     else:
         return False
 
-#if __name__ == "__main__":
+if __name__ == "__main__":
     print(verifier())
 
 def charger():
