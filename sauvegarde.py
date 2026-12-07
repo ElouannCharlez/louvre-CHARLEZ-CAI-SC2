@@ -49,8 +49,10 @@ def sauvegarder(detective, contexte, verite):
     sauvegarde["contexte"]=contexte
     sauvegarde["verite"]=verite
     sauvegarde["sauvegarde_le"]=time.strftime(("%d/%m/%Y %H:%M:%S"))
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(sauvegarde,f, ensure_ascii=False, indent=4)
+    utils.ecrire_json(sauvegarde, "sauvegarde")
+
+# if __name__ == "__main__":
+#     sauvegarder("detective", "contexte", "verite")
 
 def effacer():
     sauvegarde=utils.charger_fichier("sauvegarde")

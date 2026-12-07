@@ -1,6 +1,19 @@
 {
-  "detective": null,
-  "contexte": null,
-  "verite": null,
-  "sauvegarde_le": null
+    "detective": {
+        "nom": "Warne",
+        "chapitre": 3,
+        "score": 35,
+        "suspects_identifies": [
+            "V02",
+            "V05"
+        ],
+        "indices_trouves": [
+            "I01",
+            "I03",
+            "I04"
+        ]
+    },
+    "contexte": "Chapitre 3",
+    "verite": 0,
+    "sauvegarde_le": "07/12/2026 12:14:33"
 }
