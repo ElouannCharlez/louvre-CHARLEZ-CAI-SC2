@@ -42,6 +42,7 @@ def _cibles(role,verite):
     return implique,innocent
 
 if __name__ == "__main__":
+    verite=utils.charger_fichier("verite_partie")
     print(_cibles("contournement_alarme",verite))
 
 
