@@ -52,5 +52,39 @@ def _cibles(role,verite):
     verite=utils.charger_fichier("verite_partie")
     print(_cibles("alibi_solide",verite))
 
+def cartes_trouvees(detective, verite):
+    indices_trouves=[]
+    indices=utils.charger_fichier("indices")
+    for indice in indices:
+        if indice["id"] in detective["indice_trouvés"]:
+            indices_trouves.append({indice["id"]:_cibles(indice["role"],verite)})
+    return indices_trouves
+
+def analyser(detective, verite):
+    indices = utils.charger_fichier("indices")
+    personnages=verite["score_de_base"]
+    for indice in range (len(indices)):
+        for personnage in personnages.keys():
+            if personnage in indices[indice][1][0]:
+                personnages[personnage]+=15
+                if personnages[personnage]>100:
+                    personnages[personnage]=100
+            elif personnage in indices[indice][1][1]:
+                personnages[personnage]-=20
+                if personnages[personnage]<0:
+                    personnages[personnage]=0
+    return personnages
+
+def afficher_cartes(detective,verite):
+    indices = utils.charger_fichier("indices")
+    for i in indices:
+        if i["id"] in detective["indices_trouves"] and i["id"] in choisir_indices(detective["type_affaire"]):
+            print(i["id"])
+            print(i["texte"])
+
+
+
+
+
 
 
