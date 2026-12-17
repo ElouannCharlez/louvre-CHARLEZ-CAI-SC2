@@ -1,4 +1,4 @@
-import json
+import json, time
 
 def chemin(nom):
     return "data/"+nom+".json"
@@ -24,7 +24,7 @@ def ecrire_json(donnees, nom):
 
 def noter_au_journal(message):
     with open("data/journal_enquete.txt", "a",encoding='utf-8') as f:
-        f.write(message+"\n")
+        f.write(time.strftime("%d/%m/%Y %H:%M:%S")+" : "+message+"\n\n")
 
 # if __name__ == "__main__":
 #     noter_au_journal("visiteurs")
