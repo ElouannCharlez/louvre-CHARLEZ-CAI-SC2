@@ -129,12 +129,12 @@ def _chapitre2(detective, contexte, verite):
 #         "indices_trouves": []}
 #     contexte={}
 #     verite={
-#     "type_affaire": "faux_vol",
+#     "type_affaire": "faux_vol"
 #     }
 #     _chapitre2(detective, contexte, verite)
 #     print(detective)
 
-def chapitre3(detective, contexte, verite):
+def _chapitre3(detective, contexte, verite):
     print("="*40)
     print("CHAPITRE 3 : INTERROGATOIRES")
     print("=" * 40,"\n")
@@ -193,4 +193,32 @@ def chapitre3(detective, contexte, verite):
     _relever_indice(detective, "I03", verite)
     print("\n\n--- RECHERCHE DE MOTS-CLÉS ---")
     if mini_jeux.mots_cles(detective):
-        print()
+        print("\nExact. Ce détail confirme plusieurs présences.")
+        print(" [+ Indice I04 ajouté à votre dossier]")
+        time.sleep(3)
+        _relever_indice(detective, "I04", verite)
+    else:
+        print("\nMalgré vos efforts,  le registre reste inexploitable")
+    if "I05" in indices.choisir_indices(verite["type_affaire"]):
+        print(" [+ Indice I05 ajouté à votre dossier]")
+        time.sleep(3)
+        _relever_indice(detective, "I05", verite)
+    detective["chapitre"]=4
+
+if __name__ == "__main__":
+    detective = {"nom": "Warne",
+        "chapitre": 2,
+        "score": 0,
+        "suspects_identifies": [],
+        "indices_trouves": ["I01","I02"]}
+    contexte={}
+    verite={
+    "type_affaire": "faux_vol",
+    "coupable_principal": "V04",
+    "complice": None
+    }
+    _chapitre3(detective, contexte, verite)
+    print(detective)
+    print(contexte)
+
+
