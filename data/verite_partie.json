@@ -1,0 +1,21 @@
+{
+    "type_affaire": "faux_vol",
+    "coupable_principal": null,
+    "complice": null,
+    "innocente": null,
+    "vol_au_depart": 20600000,
+    "scores_de_base": {
+        "V01": 0,
+        "V02": 0,
+        "V03": 0,
+        "V04": 0,
+        "V05": 0,
+        "V06": 0,
+        "V07": 0,
+        "E01": 0,
+        "E02": 0,
+        "E03": 0,
+        "E04": 0,
+        "E05": 0
+    }
+}
