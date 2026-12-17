@@ -16,7 +16,6 @@ def _cibles(role,verite):
     implique = []
     innocent = []
     liste_visiteur=[]
-    indice = utils.charger_fichier("indices")
     visiteur = utils.charger_fichier("visiteurs")
     for i in range (len(visiteur)):
         liste_visiteur.append(visiteur[i]["nom"])
@@ -30,11 +29,11 @@ def _cibles(role,verite):
         implique.append(verite["complice"])
     elif role=="extrait_camera":
         if verite["type_affaire"]=="mise_en_scene":
-            implique.append(verite["innocent"])
+            implique.append(verite["innocente"])
         else:
             implique.append(verite["complice"])
     elif role=="mise_en_scene":
-        implique.append(verite["innocent"])
+        implique.append(verite["innocente"])
     elif role=="alibi_solide":
         for i in range(len(liste_visiteur)):
             if liste_visiteur[i]!=verite["coupable_principal"] or liste_visiteur[i]!=verite["visiteur_piégé"]:
@@ -61,17 +60,29 @@ def cartes_trouvees(detective, verite):
 
 def analyser(detective, verite):
     indices = utils.charger_fichier("indices")
-    scores=verite["score_de_base"]
+    implique,innocent=_cibles(role,verite)
+    scores=verite["scores_de_base"]
     for indice in range (len(indices)):
         for personnage in scores.keys():
-            if personnage in indices[indice][1][0]:
+            if personnage in implique:
                 scores[personnage]+=15
                 if scores[personnage]>100:
                     scores[personnage]=100
-            elif personnage in indices[indice][1][1]:
+            elif personnage in innocent:
                 scores[personnage]-=20
                 if scores[personnage]<0:
                     scores[personnage]=0
+    detective["hypotheses"] = {}
+    for personnage in scores.keys():
+        if scores[personnage]>=70:
+            detective["hypotheses"]=str(personnage)+"est très suspect et qu’il faut concentrer les recherches sur lui"
+        if scores[personnage]<70 and scores[personnage]>=45:
+            detective["hypotheses"]=str(personnage)+"est suspect et qu’il doit être interrogé en priorité "
+        if scores[personnage]<=10:
+            detective["hypotheses"]=str(personnage)+"est quasiment innocenté"
+        else:
+            detective["hypotheses"]=None
+
     return scores
 
 def afficher_cartes(detective,verite):
@@ -103,8 +114,10 @@ def afficher_cartes(detective,verite):
 
 def  afficher_scores(scores):
     tab=[]
+    tab1=[]
     for cle in scores.keys():
-        tab.append(cle)
+        tab.append(scores[cle])
+        tab1.append(cle)
     n = len(tab)
     for i in range(n):
         indice_max = i
@@ -112,11 +125,31 @@ def  afficher_scores(scores):
             if tab[j] > tab[indice_max]:
                 indice_max = j
         tab[i], tab[indice_max] = tab[indice_max], tab[i]
-    for i in tab:
-        print(scores[i])
+        tab1[i], tab1[indice_max] = tab1[indice_max], tab1[i]
+    for i in range(len(tab)):
+        print("score={},personnage={}".format(tab[i],tab1[i]))
 
-if __name__=="__main__":
-    scores=analyser(detective, verite):
+#if __name__=="__main__":
+    #role="mise_en_scene"
+    #detective = {
+        #"nom": "Warne",
+        #"chapitre": 4,
+        #"score": 25,
+        #"suspects_identifies": ["V01", "V03", "V05"],
+        #"indices_trouves": ["I01", "I03", "I04", "I05"]
+    #}
+    #verite = {
+       # "coupable_principal": "V04",
+        #"complice": "E02",
+        #"type_affaire": "voleur_complice",
+        #"innocente": None,
+        #"vol_au_depart": 20600000,
+        #"scores_de_base": {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
+                           #"V05": 21, "V06": 9, "V07": 28, "E01": 15,
+                           #"E02": 23, "E03": 8, "E04": 19, "E05": 11
+                          # }}
+    #scores = analyser(detective, verite)
+    #print(afficher_scores(scores))
 
 
 
