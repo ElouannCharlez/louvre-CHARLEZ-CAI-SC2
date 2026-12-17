@@ -6,10 +6,12 @@ def _charger_enigme(identifiant):
     for i in range (len(enigmes)):
         if identifiant == enigmes[i]["id"]:
             dictionnaire=enigmes[i]
+        else:
+            dictionnaire=None
     return dictionnaire
 
 #if __name__=="__main__":
-    print(_charger_enigme("E02"))
+   # print(_charger_enigme("E02"))
 
 def _normaliser(texte):
     str=""
@@ -58,14 +60,15 @@ import utils
 
 def enigme_logique(detective):
     dict=_charger_enigme("E01")
-    print(dict["id"])
     print(dict["titre"])
     print(dict["question"])
-    print(dict["indice"])
     compt=1
     tentative=input("Saisir un code à trois chiffres :")
     while compt<3 and tentative != dict["reponse"]:
+        print("code refusé(",3-compt,"tentative(s) restante(s))")
+        print(dict["indice"])
         tentative = input("Saisir à nouveau un code à trois chiffres :")
+        print(dict["indice"])
         compt += 1
     if tentative == dict["reponse"]:
         detective["score"]+=10
@@ -84,13 +87,14 @@ def enigme_logique(detective):
 
 def mots_cles(detective) :
     dict = _charger_enigme("E02")
-    print(dict["id"])
     print(dict["titre"])
     print(dict["texte"])
     print(dict["indice"])
     compt=1
     tentative = input("Identifier le mot-clé:")
     while compt < 3 and tentative != dict["reponse"]:
+        print("code refusé(", 3 - compt, "tentative(s) restante(s))")
+        print(dict["indice"])
         detective["score"] -= 2
         tentative = input("Identifier à nouveau le mot-clé :")
         compt += 1
