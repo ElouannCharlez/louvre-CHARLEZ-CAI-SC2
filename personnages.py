@@ -18,7 +18,7 @@ for i in range(len(visiteurs)):
     code[visiteurs[i][0]]=visiteurs[i][1]
 for i in range(len(employes)):
     code[employes[i][0]]=employes[i][1]
-print(code)
+
 
 
 
