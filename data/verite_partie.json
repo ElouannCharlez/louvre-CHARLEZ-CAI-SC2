@@ -1,21 +1,21 @@
 {
-    "type_affaire": "mise_en_scene",
+    "type_affaire": "voleur_unique",
     "coupable_principal": "V04",
     "complice": null,
-    "innocente": "V03",
+    "innocente": null,
     "vol_au_depart": 20600000,
     "scores_de_base": {
-        "V01": 0,
-        "V02": 0,
-        "V03": 0,
-        "V04": 0,
-        "V05": 0,
-        "V06": 0,
-        "V07": 0,
-        "E01": 0,
-        "E02": 0,
-        "E03": 0,
-        "E04": 0,
-        "E05": 0
+        "V01": 13,
+        "V02": 22,
+        "V03": 20,
+        "V04": 14,
+        "V05": 11,
+        "V06": 25,
+        "V07": 16,
+        "E01": 8,
+        "E02": 5,
+        "E03": 14,
+        "E04": 1,
+        "E05": 23
     }
 }

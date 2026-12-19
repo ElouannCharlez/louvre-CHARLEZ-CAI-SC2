@@ -9,6 +9,11 @@ def trouver_personne(code):
             return ("employe",tupl[1],tupl[2])
     return (None,None,None)
 
+# if __name__ == "__main__":
+#     print(trouver_personne("V01"))
+#     print(trouver_personne("E02"))
+#     print(trouver_personne("E07"))
+
 def interroger(detective, code, verite, contexte):
     tupl = trouver_personne(code)
     print(tupl)
@@ -68,3 +73,35 @@ def interroger(detective, code, verite, contexte):
         if code not in contexte["interroges"]:
             contexte["interroges"].append(code)
             detective["score"] += 5
+
+# if __name__ == "__main__":
+#     detective = {"nom": "Warne",
+#         "chapitre": 2,
+#         "score": 0,
+#         "suspects_identifies": [],
+#         "indices_trouves": []}
+#     contexte={"interroges":[]}
+#     verite={
+#     "type_affaire": "voleur_unique",
+#     "coupable_principal": "V04",
+#     "complice": None,
+#     "innocente": None,
+#     "vol_au_depart": 20600000,
+#     "scores_de_base": {
+#         "V01": 13,
+#         "V02": 22,
+#         "V03": 20,
+#         "V04": 14,
+#         "V05": 11,
+#         "V06": 25,
+#         "V07": 16,
+#         "E01": 8,
+#         "E02": 5,
+#         "E03": 14,
+#         "E04": 1,
+#         "E05": 23
+#         }
+#     }
+#     code="V01"
+#     interroger(detective, code, verite, contexte)
+#     print(detective, contexte, verite)

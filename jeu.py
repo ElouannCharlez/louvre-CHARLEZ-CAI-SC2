@@ -36,9 +36,9 @@ def _generer_partie():
 
     verite["scores_de_base"] = {}
     for visit in utils.charger_fichier("visiteurs"):
-        verite["scores_de_base"][visit["code"]] = 0
+        verite["scores_de_base"][visit["code"]] = random.randint(0,25)
     for emplo in utils.charger_fichier("employes"):
-        verite["scores_de_base"][emplo["code"]] = 0
+        verite["scores_de_base"][emplo["code"]] = random.randint(0,25)
     utils.ecrire_json(verite,"verite_partie")
     return verite
 
@@ -222,7 +222,7 @@ def debuter_enquete(detective):
         verite = _generer_partie()
     while detective["chapitre"]<=3:
         if detective["chapitre"]==1:
-            sauvegarde.sauvegarder(detective, contexte, verite)
+            sauvegarde.sauvegarder(detective, contexte, verite)   ### Je sauvegarde aussi avant car comme ça dans titre je peux utiliser les données de la sauvegarde où il y aura notamment le nom du détective
             _chapitre1(detective, contexte, verite)
             sauvegarde.sauvegarder(detective, contexte, verite)
         elif detective["chapitre"]==2:
