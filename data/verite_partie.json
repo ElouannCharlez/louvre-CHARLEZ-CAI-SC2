@@ -1,8 +1,8 @@
 {
-    "type_affaire": "faux_vol",
-    "coupable_principal": null,
+    "type_affaire": "mise_en_scene",
+    "coupable_principal": "V03",
     "complice": null,
-    "innocente": null,
+    "innocente": "V02",
     "vol_au_depart": 20600000,
     "scores_de_base": {
         "V01": 0,

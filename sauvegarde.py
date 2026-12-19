@@ -16,7 +16,6 @@ def verifier():
                 compt1+=1
             else:
                 compt1+=0
-            print(compt1)
     else:
         return False
 

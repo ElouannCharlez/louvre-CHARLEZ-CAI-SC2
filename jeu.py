@@ -1,4 +1,4 @@
-import random,utils,sauvegarde,indices,time,mini_jeux,personnages
+import random,utils,sauvegarde,indices,time,mini_jeux,personnages,main
 
 def entrer():
     input("Appuyez sur Entrée pour continuer… ")
@@ -92,6 +92,11 @@ def _chapitre1(detective, contexte, verite):
     print("="*40)
     print("CHAPITRE 1 : DECOUVERTE DU VOL")
     print("=" * 40,"\n")
+    main.titre()
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme neutralisé, et un personnel sous le choc. L'enquête commence. ")
+    detective["chapitre"]=2
+    entrer()
+
 
 def _chapitre2(detective, contexte, verite):
     print("=" * 40)
@@ -138,58 +143,69 @@ def _chapitre3(detective, contexte, verite):
     print("="*40)
     print("CHAPITRE 3 : INTERROGATOIRES")
     print("=" * 40,"\n")
-    liste_pers = personnages.lire_personnage(detective, contexte, verite)
     print("Sept visiteurs étaient présents au musée durant la nuit : ")
     for tupl in personnages.visiteurs:
         print(tupl[0],"-",tupl[1],"("+tupl[2]+")")
+    time.sleep(3)
     print("\nCinq employés étaient de service :")
     for tupl in personnages.employes:
         print(tupl[0], "-", tupl[1], "(" + tupl[2] + ")")
+    time.sleep(3)
     print("\nInterrogez les personnes une à une. Tapez un code (V01 à V07, E01 à E05),'aide' pour rappeler la liste, ou 'suite' pour passer au chapitre suivant.")
+    time.sleep(3)
     code = input("\nCode : ")
-    while code.lower()!="suite":
-        time.sleep(3)
-        if code.lower()=="aide":
+    while code.lower().strip()!="suite":
+        code = code.upper().strip()
+        if code=="AIDE":
             print("\n   Visiteurs : V01 à V07. Employés : E01 à E05.")
-        elif code.upper()>="V01" and code.upper()<="V07":
+        elif code>="V01" and code<="V07":
             print("\n\nVous interrogez", personnages.visiteurs[int(code[2])-1][1],",", personnages.visiteurs[int(code[2])-1][2], "(présent(e) hier soir).")
             print(personnages.visiteurs[int(code[2])-1][1], "déclare : \n« ",end="")
             if verite["coupable_principal"]==personnages.visiteurs[int(code[2])-1][1]:
                 coupable="coupable"
             else:
                 coupable="innocent"
-            f = utils.charger_fichier("temoignages.json")
-            for phrase in f[int(code[2])-1][coupable]:
-                print(phrase)
+            f = utils.charger_fichier("temoignages")
+            for i in range(len(f[int(code[2])-1][coupable])):
+                print(f[int(code[2])-1][coupable][i], end="")
+                if i+1==len(f[int(code[2])-1][coupable]):
+                    print(" »")
+                else:
+                    print()
             time.sleep(3)
             if coupable=="coupable":
                 print("(Micro-attitude : le témoin évite le regard, il cherche ses mots.)")
             else:
                 print("(Micro-attitude : le témoin est calme et répond avec précision.)")
-            if code not in contexte["interroge"]:
-                contexte["interroge"].append(code)
-        elif code.upper()>="E01" and code.upper()<="E05":
+            if code not in contexte["interroges"]:
+                contexte["interroges"].append(code)
+        elif code>="E01" and code<="E05":
             print("\n\nVous interrogez", personnages.employes[int(code[2])-1][1],",", personnages.employes[int(code[2])-1][2], "(présent(e) hier soir).")
             print(personnages.employes[int(code[2])-1][1], "déclare : \n« ",end="")
             if verite["coupable_principal"]==personnages.employes[int(code[2])-1][1]:
                 coupable="coupable"
             else:
                 coupable="innocent"
-            f = utils.charger_fichier("temoignages.json")
-            for phrase in f[int(code[2])+6][coupable]:
-                print(phrase)
+            f = utils.charger_fichier("temoignages")
+            for i in range(len(f[int(code[2])+6][coupable])):
+                print(f[int(code[2])+6][coupable][i], end="")
+                if i+1==len(f[int(code[2])+6][coupable]):
+                    print(" »")
+                else:
+                    print()
             time.sleep(3)
             if coupable=="coupable":
                 print("(Micro-attitude : le témoin évite le regard, il cherche ses mots.)")
             else:
                 print("(Micro-attitude : le témoin est calme et répond avec précision.)")
-            if code not in contexte["interroge"]:
-                contexte["interroge"].append(code)
+            if code not in contexte["interroges"]:
+                contexte["interroges"].append(code)
         else:
             print("\nCe code n'existe pas ! Vous pouvez toujours appuyer sur aide pour voir les personnages à interroger ou sur suite pour passer à la suite ")
+        time.sleep(2)
         code = input("\nCode : ")
     print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.\n [+ Indice I03 ajouté à votre dossier]")
-    time.sleep(5)
+    time.sleep(3)
     _relever_indice(detective, "I03", verite)
     print("\n\n--- RECHERCHE DE MOTS-CLÉS ---")
     if mini_jeux.mots_cles(detective):
@@ -204,21 +220,50 @@ def _chapitre3(detective, contexte, verite):
         time.sleep(3)
         _relever_indice(detective, "I05", verite)
     detective["chapitre"]=4
+    entrer()
 
-if __name__ == "__main__":
-    detective = {"nom": "Warne",
-        "chapitre": 2,
-        "score": 0,
-        "suspects_identifies": [],
-        "indices_trouves": ["I01","I02"]}
-    contexte={}
-    verite={
-    "type_affaire": "faux_vol",
-    "coupable_principal": "V04",
-    "complice": None
-    }
-    _chapitre3(detective, contexte, verite)
-    print(detective)
-    print(contexte)
+# if __name__ == "__main__":
+#     detective = {"nom": "Warne",
+#         "chapitre": 2,
+#         "score": 0,
+#         "suspects_identifies": [],
+#         "indices_trouves": ["I01","I02"]}
+#     contexte={"interroges": ["V01", "V03", "E02"]}
+#     verite={
+#     "type_affaire": "faux_vol",
+#     "coupable_principal": "V04",
+#     "complice": None
+#     }
+#     _chapitre3(detective, contexte, verite)
+#     print(detective)
+#     print(contexte)
 
-
+def debuter_enquete(detective):
+    recup = False
+    if sauvegarde.verifier():
+        sauve = sauvegarde.charger()
+        print("\n\nSAUVEGARDE :", sauve,end="\n\n")
+        rep = input("Souhaitez-vous reprendre votre sauvegarde ? ( OUI/NON )")
+        while rep.lower().strip() != "oui" and rep.lower().strip() != "non":
+            print("\n\nSAUVEGARDE :", sauve, end="\n\n")
+            rep = input("Souhaitez-vous reprendre votre sauvegarde ? ( OUI/NON )")
+        if rep.upper().strip() == "OUI":
+            detective = sauve[0]
+            contexte = sauve[1]
+            verite = sauve[2]
+            recup = True
+    if not recup:
+        contexte = {"interroges":[]}
+        verite = _generer_partie()
+    while detective["chapitre"]<=3:
+        if detective["chapitre"]==1:
+            sauvegarde.sauvegarder(detective, contexte, verite)
+            _chapitre1(detective, contexte, verite)
+            sauvegarde.sauvegarder(detective, contexte, verite)
+        elif detective["chapitre"]==2:
+            _chapitre2(detective, contexte, verite)
+            sauvegarde.sauvegarder(detective, contexte, verite)
+        elif detective["chapitre"]==3:
+            _chapitre3(detective, contexte, verite)
+            sauvegarde.sauvegarder(detective, contexte, verite)
+    sauvegarde.effacer()

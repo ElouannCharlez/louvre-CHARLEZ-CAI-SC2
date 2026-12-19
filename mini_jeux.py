@@ -2,16 +2,13 @@ import utils
 
 def _charger_enigme(identifiant):
     enigmes=utils.charger_fichier("enigmes")
-    dictionnaire={}
     for i in range (len(enigmes)):
         if identifiant == enigmes[i]["id"]:
-            dictionnaire=enigmes[i]
-        else:
-            dictionnaire=None
-    return dictionnaire
+            return enigmes[i]
+    return None
 
-#if __name__=="__main__":
-   # print(_charger_enigme("E02"))
+# if __name__=="__main__":
+#    print(_charger_enigme("E02"))
 
 def _normaliser(texte):
     str=""

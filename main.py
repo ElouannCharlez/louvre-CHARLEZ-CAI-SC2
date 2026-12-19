@@ -1,17 +1,23 @@
+import jeu,time
+import utils
+
+
 def titre():
-    import time
-    print("Paris, une nuit de mars. Quatre bijoux majeurs disparaissent de la Galerie d'Apollon du Louvre : ")
-    print("• le Collier de la Reine")
-    print("• le Diadème impérial")
-    print("• la Broche des Bourbon")
-    print("• le Bracelet de l'Impératrice")
-    print("Un appel du musée vous confie la mission de résoudre l’affaire.")
+    f = utils.charger_fichier("sauvegarde")
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever. \nLe téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
+    print("\n« Détective "+ f["detective"]["nom"] +", il faut venir immédiatement ! Cette nuit, la Galerie d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+
+    print("\nListe des pièces disparues : ")
+    time.sleep(4)
+    for obj in utils.charger_fichier("objets_voles"):
+        print("• "+obj["id"]+" — "+obj["nom"]+" — vitrine "+obj["vitrine"]+", "+obj["emplacement"]+" — "+str(obj["valeur_estimee"])+" €")
+        time.sleep(0.5)
+    print("\nValeur totale estimée : "+str(f["verite"]["vol_au_depart"])+" €")
+    print("\nUn appel du musée vous confie la mission de résoudre l’affaire.")
     time.sleep(1)
-    print("À vous de jouer, Détective ! Entrez votre nom pour commencer l’enquête. ")
+    print("À vous de jouer, "+ f["detective"]["nom"] +" !\n")
 
 def main():
-    import time
-    titre()
     time.sleep(1)
     nom_saisi=input("Quel est votre nom?")
     while nom_saisi =="":
@@ -23,4 +29,7 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
-    print("Le nom du détective est",nom_saisi,".")
+    jeu.debuter_enquete(detective)
+
+if __name__ == "__main__":
+    main()
