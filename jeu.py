@@ -1,5 +1,8 @@
 import random,utils,sauvegarde,indices,time,mini_jeux,personnages,main
 
+import enquete
+
+
 def entrer():
     input("Appuyez sur Entrée pour continuer… ")
 
@@ -99,14 +102,14 @@ def _chapitre1(detective, contexte, verite):
 
 
 def _chapitre2(detective, contexte, verite):
-    print("=" * 40)
+    print("\n"+"=" * 40)
     print("CHAPITRE 2 : INSPECTION DE LA SCÈNE")
     print("=" * 40, "\n")
     print("La scène est bouclée, rubalises déployées. Vous examinez les vitrines :")
     print("les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes !")
     time.sleep(3)
 
-    print("[+ Indice I01 ajouté à votre dossier]")
+    print("[+ Indice I01 ajouté à votre dossier]\n")
     time.sleep(1)
     _relever_indice(detective, "I01", verite)
 
@@ -158,48 +161,8 @@ def _chapitre3(detective, contexte, verite):
         code = code.upper().strip()
         if code=="AIDE":
             print("\n   Visiteurs : V01 à V07. Employés : E01 à E05.")
-        elif code>="V01" and code<="V07":
-            print("\n\nVous interrogez", personnages.visiteurs[int(code[2])-1][1],",", personnages.visiteurs[int(code[2])-1][2], "(présent(e) hier soir).")
-            print(personnages.visiteurs[int(code[2])-1][1], "déclare : \n« ",end="")
-            if verite["coupable_principal"]==personnages.visiteurs[int(code[2])-1][1]:
-                coupable="coupable"
-            else:
-                coupable="innocent"
-            f = utils.charger_fichier("temoignages")
-            for i in range(len(f[int(code[2])-1][coupable])):
-                print(f[int(code[2])-1][coupable][i], end="")
-                if i+1==len(f[int(code[2])-1][coupable]):
-                    print(" »")
-                else:
-                    print()
-            time.sleep(3)
-            if coupable=="coupable":
-                print("(Micro-attitude : le témoin évite le regard, il cherche ses mots.)")
-            else:
-                print("(Micro-attitude : le témoin est calme et répond avec précision.)")
-            if code not in contexte["interroges"]:
-                contexte["interroges"].append(code)
-        elif code>="E01" and code<="E05":
-            print("\n\nVous interrogez", personnages.employes[int(code[2])-1][1],",", personnages.employes[int(code[2])-1][2], "(présent(e) hier soir).")
-            print(personnages.employes[int(code[2])-1][1], "déclare : \n« ",end="")
-            if verite["coupable_principal"]==personnages.employes[int(code[2])-1][1]:
-                coupable="coupable"
-            else:
-                coupable="innocent"
-            f = utils.charger_fichier("temoignages")
-            for i in range(len(f[int(code[2])+6][coupable])):
-                print(f[int(code[2])+6][coupable][i], end="")
-                if i+1==len(f[int(code[2])+6][coupable]):
-                    print(" »")
-                else:
-                    print()
-            time.sleep(3)
-            if coupable=="coupable":
-                print("(Micro-attitude : le témoin évite le regard, il cherche ses mots.)")
-            else:
-                print("(Micro-attitude : le témoin est calme et répond avec précision.)")
-            if code not in contexte["interroges"]:
-                contexte["interroges"].append(code)
+        elif enquete.trouver_personne(code)!=(None,None,None):
+            enquete.interroger(detective, code, verite, contexte)
         else:
             print("\nCe code n'existe pas ! Vous pouvez toujours appuyer sur aide pour voir les personnages à interroger ou sur suite pour passer à la suite ")
         time.sleep(2)
@@ -216,10 +179,12 @@ def _chapitre3(detective, contexte, verite):
     else:
         print("\nMalgré vos efforts,  le registre reste inexploitable")
     if "I05" in indices.choisir_indices(verite["type_affaire"]):
+        print("En recoupant les déclarations, vous repérez une contradiction nette.")
         print(" [+ Indice I05 ajouté à votre dossier]")
         time.sleep(3)
         _relever_indice(detective, "I05", verite)
     detective["chapitre"]=4
+    utils.noter_au_journal("Chapitre 3 terminé : "+ "La réserve a joué un rôle clé dans le vol, "*("I04" in detective["indices_trouves"]) +"certains alibis se contredisent, "*("I04" in detective["indices_trouves"])+"bien joué enquêteur !")
     entrer()
 
 # if __name__ == "__main__":

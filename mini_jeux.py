@@ -86,16 +86,15 @@ def mots_cles(detective) :
     dict = _charger_enigme("E02")
     print(dict["titre"])
     print(dict["texte"])
-    print(dict["indice"])
     compt=1
     tentative = input("Identifier le mot-clé:")
-    while compt < 3 and tentative != dict["reponse"]:
+    while compt < 3 and _normaliser(tentative.lower()) != _normaliser(dict["reponse"]):
         print("code refusé(", 3 - compt, "tentative(s) restante(s))")
         print(dict["indice"])
         detective["score"] -= 2
         tentative = input("Identifier à nouveau le mot-clé :")
         compt += 1
-    if tentative == dict["reponse"]:
+    if _normaliser(tentative.lower()) == _normaliser(dict["reponse"]):
         detective["score"] += 10
         return True
     else:

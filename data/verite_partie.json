@@ -1,8 +1,8 @@
 {
     "type_affaire": "mise_en_scene",
-    "coupable_principal": "V03",
+    "coupable_principal": "V04",
     "complice": null,
-    "innocente": "V02",
+    "innocente": "V03",
     "vol_au_depart": 20600000,
     "scores_de_base": {
         "V01": 0,

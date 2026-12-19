@@ -12,7 +12,7 @@ def verifier():
         compt=0
     if compt==1 and tab!="":
         for cle in ("detective","contexte","verite"):
-            if tab[cle]!= None or tab[cle] != "":
+            if tab[cle]!= None and tab[cle] != "":
                 compt1+=1
             else:
                 compt1+=0
@@ -54,13 +54,15 @@ def sauvegarder(detective, contexte, verite):
 #     sauvegarder("detective", "contexte", "verite")
 
 def effacer():
-    sauvegarde=utils.charger_fichier("sauvegarde")
-    for cle in sauvegarde.keys():
-        sauvegarde[cle]="null"
-    return sauvegarde
+    donnees = {"detective": None, "contexte": None, "verite": None, "sauvegarde_le": None}
+    utils.ecrire_json(donnees, "sauvegarde")
+    # sauvegarde=utils.charger_fichier("sauvegarde")
+    # for cle in sauvegarde.keys():
+    #     sauvegarde[cle]="null"
+    # return sauvegarde
 
 #if __name__ == "__main__":
-    print(effacer())
+    # print(effacer())
 
 
 

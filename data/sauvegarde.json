@@ -1,34 +1,6 @@
 {
-    "detective": {
-        "nom": "el",
-        "chapitre": 2,
-        "score": 0,
-        "suspects_identifies": [],
-        "indices_trouves": []
-    },
-    "contexte": {
-        "interroges": []
-    },
-    "verite": {
-        "type_affaire": "mise_en_scene",
-        "coupable_principal": "V03",
-        "complice": null,
-        "innocente": "V02",
-        "vol_au_depart": 20600000,
-        "scores_de_base": {
-            "V01": 0,
-            "V02": 0,
-            "V03": 0,
-            "V04": 0,
-            "V05": 0,
-            "V06": 0,
-            "V07": 0,
-            "E01": 0,
-            "E02": 0,
-            "E03": 0,
-            "E04": 0,
-            "E05": 0
-        }
-    },
-    "sauvegarde_le": "19/12/2026 13:05:36"
+    "detective": null,
+    "contexte": null,
+    "verite": null,
+    "sauvegarde_le": null
 }
