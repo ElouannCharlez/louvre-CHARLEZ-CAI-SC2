@@ -112,46 +112,97 @@ def mots_cles(detective) :
 def incoherence(detective, verite):
     dict = _charger_enigme("E03")
     dictionnaire={}
-
-    verite=utils.charger_fichier("verite_partie")
-    for i in range (len(dict)):
+    for i in range (len(dict["versions"])):
         if verite["type_affaire"] == dict["versions"][i]["type"]:
             dictionnaire=dict["versions"][i]
             compt1=i
 
-    if verite["type_affaire"] == None:
+    if verite["type_affaire"] == None or verite["type_affaire"] == "":
         return False
-    compt = 1
-    tentative = input("sélectionner une réponse :")
-    while tentative != "A" and tentative != "B" and tentative != "C" :
+    else:
+        print(dictionnaire["choix"])
+        compt = 1
         tentative = input("sélectionner une réponse :")
-    while compt < 3 and tentative != dictionnaire["bonne_reponse"]:
-        detective["score"] -= 3
-        tentative = input("sélectionner à nouveau une réponse :")
-        compt += 1
+        while tentative != "A" and tentative != "B" and tentative != "C" :
+            tentative = input("sélectionner une réponse :")
+        while compt < 3 and tentative != dictionnaire["bonne_reponse"]:
+            detective["score"] -= 3
+            tentative = input("sélectionner à nouveau une réponse :")
+            compt += 1
 
-    if tentative == dict["reponse"]:
+        if tentative == dictionnaire["bonne_reponse"]:
+            detective["score"] += 10
+            return True
+        else:
+            print("la bonne réponse est",dictionnaire["bonne_reponse"])
+            return False
+
+#if __name__ == "__main__":
+    #detective = {"nom": "Warne",
+                 #"chapitre": 3,
+                 #"score": 35,
+                 #"suspects_identifies": ["V02", "V05"],
+                 #"indices_trouves": ["I01", "I03", "I04"]}
+    #verite = {
+        #"coupable_principal": "V04",
+        #"complice": "E02",
+       # "type_affaire":"mise_en_scene",
+       # "complice":"E04",
+       # "innocent":"E06",
+        #"vol_au_depart": 20600000,
+        #"scores_de_base": {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
+                          # "V05": 21, "V06": 9, "V07": 28, "E01": 15,
+                          # "E02": 23, "E03": 8, "E04": 19, "E05": 11
+                         # "" }}
+    #print(incoherence(detective,verite))
+import random
+
+def horaires(detective):
+    dict =_charger_enigme("E04")
+    dict_aleatoire=[]
+    dict_correct=[]
+    dict_heure=[]
+    str=""
+    for i in range (len(dict["evenements"])):
+        dict_aleatoire.append(dict["evenements"][i]["lettre"])
+        dict_heure.append(dict["evenements"][i]["heure"])
+        dict_correct.append(dict["evenements"][i]["lettre"])
+    random.shuffle(dict_aleatoire)
+    for i in range (len(dict_aleatoire)):
+        print("lettre={},evenement={}".format(dict_aleatoire[i],dict["evenements"][i]["evenement"]))
+    for i in range(len(dict_correct)):
+        str += dict_correct[i]
+    print("Six événements ont été extraits des journaux techniques.")
+    tentative=input("Remettez-les dans l'ordre chronologique en tapant leurs lettres:")
+    compt=1
+    tentative="".join(tentative.split())
+    tentative=tentative.lower()
+    while compt < 3 and str != tentative:
+        detective["score"] -= 3
+        tentative = input("Saisir un autre ordre chronologique :")
+        tentative = "".join(tentative.split())
+        tentative = tentative.lower()
+        compt += 1
+    if tentative == str:
         detective["score"] += 10
+        for i in range(len(dict_correct)):
+            print("heure={},evenement={}".format(dict_heure[i],dict["evenements"][i]["evenement"]))
         return True
     else:
-        print(dict["reponse"])
+        for i in range(len(dict_correct)):
+            print("heure={},evenement={}".format(dict_heure[i],dict["evenements"][i]["evenement"]))
         return False
 
-if __name__ == "__main__":
-    detective = {"nom": "Warne",
-                 "chapitre": 3,
-                 "score": 35,
-                 "suspects_identifies": ["V02", "V05"],
-                 "indices_trouves": ["I01", "I03", "I04"]}
-    verite = {
-        "coupable_principal": "V04",
-        "complice": "E02",
-        "type_affaire": "voleur_complice",
-        "innocente": None,
-        "vol_au_depart": 20600000,
-        "scores_de_base": {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
-                           "V05": 21, "V06": 9, "V07": 28, "E01": 15,
-                           "E02": 23, "E03": 8, "E04": 19, "E05": 11
-                           }}
-    print(incoherence(detective,verite))
+
+#if __name__=="__main__":
+   # detective = {"nom": "Warne",
+   # "chapitre": 3,
+    #"score": 35,
+    #"suspects_identifies": ["V02", "V05"],
+    #"indices_trouves": ["I01", "I03", "I04"]
+               #  }
+    #print(horaires(detective))
+
+
+
 
