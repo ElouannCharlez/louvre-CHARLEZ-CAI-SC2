@@ -187,6 +187,45 @@ def _chapitre3(detective, contexte, verite):
     utils.noter_au_journal("Chapitre 3 terminé : "+ "La réserve a joué un rôle clé dans le vol, "*("I04" in detective["indices_trouves"]) +"certains alibis se contredisent, "*("I04" in detective["indices_trouves"])+"bien joué enquêteur !")
     entrer()
 
+def _chapitre4(detective,contexte,verite):
+    print("=" * 40)
+    print("CHAPITRE 4 : ANALYSE DES INDICES ")
+    print("=" * 40, "\n")
+    _relever_indice(detective, "I02", verite)
+    if "I02" in detective["indices_trouves"]:
+        print("[+ Indice I02 ajouté à votre dossier]")
+    _relever_indice(detective, "I06", verite)
+    if "I06" in detective["indices_trouves"]:
+        print("[+ Indice I06 ajouté à votre dossier]")
+    _relever_indice(detective, "I08", verite)
+    if "I08" in detective["indices_trouves"]:
+        print("[+ Indice I08 ajouté à votre dossier]")
+    indices.afficher_cartes(detective,verite)
+    time.sleep(3)
+    print("\nUn détail vous chiffonne dans le dossier. Examinez les incohérences.")
+    print("\n--- DÉTECTION D'INCOHÉRENCES ---")
+    time.sleep(1)
+    if mini_jeux.incoherence(detective,verite):
+        print("Incohérence identifiée : vous savez désormais interpréter ces éléments.")
+    else:
+        print("Soudainement, toutes les informations sont lucides : vous savez désormais interpréter ces éléments.")
+    time.sleep(2)
+    print("\nVous confrontez chaque indice aux emplois du temps : les scores de suspicion évoluent. ")
+    scores = utils.trier(indices.analyser(detective,verite))
+    for couple in scores:
+        if couple[0]>="E01" and couple[0]<="E05":
+            couple[0]=personnages.employes[couple[0][-1]-1]
+        else:
+            couple[0]=personnages.visiteurs[couple[0][-1]-1]
+        cpt=1
+        while (couple[1]/(10**cpt))%10>=10:
+            cpt+=1
+        espaces = 30-cpt-len(couple[0])
+        print(" - "+str(couple[0])+(" "*espaces)+str(couple[1]))
+    detective["chapitre"]=5
+    utils.noter_au_journal(detective["hypotheses"])
+    entrer()
+
 # if __name__ == "__main__":
 #     detective = {"nom": "Warne",
 #         "chapitre": 2,
