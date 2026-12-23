@@ -89,18 +89,18 @@ def afficher_cartes(detective,verite):
     indices = utils.charger_fichier("indices")
     for i in indices:
         if i["id"] in detective["indices_trouves"] and i["id"] in choisir_indices(verite["type_affaire"]):
-            print(i["id"])
+            print(i["titre"])
             print(i["texte"])
 
-# if __name__=="__main__":
-#     detective = {
+#if __name__=="__main__":
+#    detective = {
 #         "nom": "Warne",
 #         "chapitre": 4,
 #         "score": 25,
 #         "suspects_identifies": ["V01", "V03", "V05"],
 #         "indices_trouves": ["I01", "I03", "I04", "I05"]
 #     }
-#     verite = {
+#    verite = {
 #         "coupable_principal": "V04",
 #         "complice": "E02",
 #         "type_affaire": "voleur_complice",
@@ -110,7 +110,7 @@ def afficher_cartes(detective,verite):
 #                            "V05": 21, "V06": 9, "V07": 28, "E01": 15,
 #                            "E02": 23, "E03": 8, "E04": 19, "E05": 11
 #                            }}
-#     print(afficher_cartes(detective,verite))
+#    print(afficher_cartes(detective,verite))
 
 def  afficher_scores(scores):
     tab=[]
