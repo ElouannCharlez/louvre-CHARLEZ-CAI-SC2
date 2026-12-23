@@ -115,7 +115,6 @@ def incoherence(detective, verite):
     for i in range (len(dict["versions"])):
         if verite["type_affaire"] == dict["versions"][i]["type"]:
             dictionnaire=dict["versions"][i]
-            compt1=i
 
     if verite["type_affaire"] == None or verite["type_affaire"] == "":
         return False
@@ -127,6 +126,8 @@ def incoherence(detective, verite):
             tentative = input("sélectionner une réponse :")
         while compt < 3 and tentative != dictionnaire["bonne_reponse"]:
             detective["score"] -= 3
+            print(dictionnaire["choix"])
+            print("incohérence non identifiée(", 3 - compt, "tentative(s) restante(s))")
             tentative = input("sélectionner à nouveau une réponse :")
             compt += 1
 
