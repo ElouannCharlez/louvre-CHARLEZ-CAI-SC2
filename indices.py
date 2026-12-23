@@ -92,25 +92,25 @@ def afficher_cartes(detective,verite):
             print(i["id"])
             print(i["texte"])
 
-#if __name__=="__main__":
-    #detective = {
-        #"nom": "Warne",
-        #"chapitre": 4,
-        #"score": 25,
-        #"suspects_identifies": ["V01", "V03", "V05"],
-        #"indices_trouves": ["I01", "I03", "I04", "I05"]
-    #}
-#    verite = {
-        #"coupable_principal": "V04",
-        #"complice": "E02",
-        #"type_affaire": "voleur_complice",
-        #"innocente": None,
-        #"vol_au_depart": 20600000,
-        #: {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
-                           #"V05": 21, "V06": 9, "V07": 28, "E01": 15,
-                           #"E02": 23, "E03": 8, "E04": 19, "E05": 11
-                           #}}
-    #print(afficher_cartes(detective,verite))
+# if __name__=="__main__":
+#     detective = {
+#         "nom": "Warne",
+#         "chapitre": 4,
+#         "score": 25,
+#         "suspects_identifies": ["V01", "V03", "V05"],
+#         "indices_trouves": ["I01", "I03", "I04", "I05"]
+#     }
+#     verite = {
+#         "coupable_principal": "V04",
+#         "complice": "E02",
+#         "type_affaire": "voleur_complice",
+#         "innocente": None,
+#         "vol_au_depart": 20600000,
+#         "scores_de_base": {"V01": 18, "V02": 7, "V03": 25, "V04": 12,
+#                            "V05": 21, "V06": 9, "V07": 28, "E01": 15,
+#                            "E02": 23, "E03": 8, "E04": 19, "E05": 11
+#                            }}
+#     print(afficher_cartes(detective,verite))
 
 def  afficher_scores(scores):
     tab=[]

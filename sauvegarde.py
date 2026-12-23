@@ -40,7 +40,6 @@ def charger():
     print(tab["sauvegarde_le"])
 
 import time
-import json
 
 def sauvegarder(detective, contexte, verite):
     sauvegarde=utils.charger_fichier("sauvegarde")
@@ -56,10 +55,6 @@ def sauvegarder(detective, contexte, verite):
 def effacer():
     donnees = {"detective": None, "contexte": None, "verite": None, "sauvegarde_le": None}
     utils.ecrire_json(donnees, "sauvegarde")
-    # sauvegarde=utils.charger_fichier("sauvegarde")
-    # for cle in sauvegarde.keys():
-    #     sauvegarde[cle]="null"
-    # return sauvegarde
 
 #if __name__ == "__main__":
     # print(effacer())
